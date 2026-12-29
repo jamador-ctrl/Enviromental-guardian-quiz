@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eco Challenge | Environmental Guardians</title>
+<style>
+:root{--g:#245b43;--g2:#438763;--mint:#edf5ef;--ink:#26352d;--muted:#607067;--line:#d7e3da}
+*{box-sizing:border-box}body{margin:0;padding:24px 14px 36px;background:#f4f7f4;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+.wrap{max-width:780px;margin:auto}header{background:linear-gradient(135deg,#245b43,#438763);color:white;padding:28px 22px;border-radius:18px;text-align:center}
+.earth{font-size:44px}h1{font-size:clamp(28px,5vw,38px);margin:4px 0}header p{margin:6px auto 0;max-width:600px}
+.intro{color:var(--muted);margin:18px 2px}.card,.question,.results{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 3px 12px #1b392408}
+.top{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}.bar{height:9px;background:#e7eee8;border-radius:20px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0;background:var(--g2);transition:width .2s}
+.tag{color:var(--g);font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:.07em}h2{font-size:20px;margin:7px 0 14px}
+.options{display:grid;gap:9px}.option{display:flex;gap:11px;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.option:hover,.option:has(input:checked){background:var(--mint);border-color:#83a98e}.option input{margin-top:4px;accent-color:var(--g)}
+.feedback{display:none;margin-top:13px;padding:11px;border-radius:9px;font-size:14px}.feedback.show{display:block}.good{background:#eaf5ec;color:#245b36}.try{background:#fff5df;color:#76551b}
+button{border:0;border-radius:9px;padding:11px 17px;cursor:pointer;font-size:15px;font-weight:bold}.primary{background:var(--g);color:white}.secondary{background:#eaf1eb;color:var(--g)}button:focus-visible,input:focus-visible{outline:3px solid #f1c66d;outline-offset:2px}
+.actions{margin-top:14px}.hint{color:var(--muted);font-size:14px;margin-top:12px}.results{display:none;text-align:center;padding:28px}.results.show{display:block}.score{font-size:42px;font-weight:800;color:var(--g)}.small{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+@media(max-width:520px){body{padding:14px 9px}.card,.question{padding:15px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="earth">🌍</div><h1>Eco Challenge!</h1><p><b>Test Your Environmental Knowledge</b><br>Welcome, Environmental Guardians! Answer the questions and discover how you can help protect our planet.</p></header>
+<p class="intro">Choose the best answer for each question. One question has more than one correct answer. Read the feedback and try your best!</p>
+<section class="card"><div class="top"><span id="progress">Question 1 of 5</span><span id="answered">0 answered</span></div><div class="bar"><div class="fill" id="fill"></div></div></section>
+<main id="quiz">
+<section class="question" data-q="0"><div class="tag">♻️ Waste and Recycling</div><h2>1. Why is recycling important?</h2><div class="options">
+<label class="option"><input type="radio" name="q0" value="A">It helps reduce waste and save resources.</label><label class="option"><input type="radio" name="q0" value="B">It makes people produce more rubbish.</label><label class="option"><input type="radio" name="q0" value="C">It makes all rubbish disappear.</label></div><div class="feedback" aria-live="polite"></div><p class="hint">💡 Hint: Think about what happens when materials are used again.</p><div class="actions"><button class="primary check">Check answer</button></div></section>
+<section class="question" data-q="1" hidden><div class="tag">💧 Water Conservation</div><h2>2. Which action helps save water when brushing your teeth?</h2><div class="options">
+<label class="option"><input type="radio" name="q1" value="A">Leaving the tap running.</label><label class="option"><input type="radio" name="q1" value="B">Turning off the tap while brushing.</label><label class="option"><input type="radio" name="q1" value="C">Taking an extra-long shower afterward.</label></div><div class="feedback" aria-live="polite"></div><p class="hint">💡 Hint: Does water need to flow while you brush?</p><div class="actions"><button class="primary check">Check answer</button></div></section>
+<section class="question" data-q="2" hidden><div class="tag">🌱 Pollution and Nature</div><h2>3. What is pollution?</h2><div class="options">
+<label class="option"><input type="radio" name="q2" value="A">Keeping the environment clean.</label><label class="option"><input type="radio" name="q2" value="B">Planting trees in a garden.</label><label class="option"><input type="radio" name="q2" value="C">Harmful materials making air, water, or land dirty or unsafe.</label></div><div class="feedback" aria-live="polite"></div><p class="hint">💡 Hint: Think about things that can make air, water, or land dirty.</p><div class="actions"><button class="primary check">Check answer</button></div></section>
+<section class="question" data-q="3" hidden><div class="tag">🌳 Protecting Nature</div><h2>4. Which actions can help protect nature? Choose all the correct answers.</h2><div class="options">
+<label class="option"><input type="checkbox" name="q3" value="A">Planting trees and caring for plants.</label><label class="option"><input type="checkbox" name="q3" value="B">Throwing rubbish into rivers.</label><label class="option"><input type="checkbox" name="q3" value="C">Putting rubbish in the correct bins.</label><label class="option"><input type="checkbox" name="q3" value="D">Disturbing animals in their habitats.</label></div><div class="feedback" aria-live="polite"></div><p class="hint">💡 Hint: Choose actions that keep natural places healthy and clean.</p><div class="actions"><button class="primary check">Check answers</button></div></section>
+<section class="question" data-q="4" hidden><div class="tag">💧 Water Conservation</div><h2>5. Saving water is important because people, animals, and plants all need water to live.</h2><div class="options">
+<label class="option"><input type="radio" name="q4" value="true">True</label><label class="option"><input type="radio" name="q4" value="false">False</label></div><div class="feedback" aria-live="polite"></div><p class="hint">💡 Hint: Think about what all living things need to survive.</p><div class="actions"><button class="primary check">Check answer</button></div></section>
+</main>
+<section class="results" id="results" aria-live="polite"><div class="earth">🌎</div><div class="tag">Mission completed</div><h2>Great work, Environmental Guardian!</h2><div class="score" id="score">0 / 5</div><p id="message"></p><p>What is one action you will take to help protect our planet?</p><button class="primary" id="restart">Try again</button></section>
+<p class="small">Environmental Guardians • Grade 3 WebQuest<br>Small actions can make a big difference!</p></div>
+<script>
+(() => {
+const key=[["A"],["B"],["C"],["A","C"],["true"]];
+const explanations=[
+"Recycling helps reduce waste and allows materials to be used again.",
+"Turning off the tap while brushing prevents unnecessary water waste.",
+"Pollution happens when harmful materials make the environment dirty or unsafe.",
+"Planting trees and using the correct bins help protect natural spaces.",
+"People, animals, and plants all depend on water to live."
+];
+const qs=[...document.querySelectorAll(".question")], done=new Set(), scores=new Map();
+let current=0;
+const progress=document.getElementById("progress"),answered=document.getElementById("answered"),fill=document.getElementById("fill");
+function update(){progress.textContent=`Question ${current+1} of 5`;answered.textContent=`${done.size} answered`;fill.style.width=`${done.size/5*100}%`;}
+function show(i){current=i;qs.forEach((q,n)=>q.hidden=n!==i);update();}
+qs.forEach((q,i)=>q.querySelector(".check").addEventListener("click",()=>{
+ const selected=[...q.querySelectorAll("input:checked")].map(x=>x.value),fb=q.querySelector(".feedback");
+ if(!selected.length){fb.className="feedback show try";fb.textContent="Choose an answer first, then check your response.";return;}
+ const correct=selected.length===key[i].length&&key[i].every(v=>selected.includes(v));
+ done.add(i);scores.set(i,correct);fb.className="feedback show "+(correct?"good":"try");
+ fb.textContent=(correct?"✓ That's right! ":"Not quite. ")+explanations[i];
+ const b=q.querySelector(".check");b.textContent=i===4?"See my results":"Next question";
+ b.onclick=()=>i===4?finish():show(i+1);update();
+}));
+function finish(){
+ document.getElementById("quiz").hidden=true;document.querySelector(".card").hidden=true;
+ const score=[...scores.values()].filter(Boolean).length;
+ document.getElementById("score").textContent=`${score} / 5`;
+ document.getElementById("message").textContent=score===5?"Amazing! You are an Environmental Guardian expert. Keep using what you learned to care for our planet.":score>=3?"Well done! You know many ways to help the planet. Review the questions and keep learning.":"Good effort! Every Environmental Guardian is a learner. Explore the WebQuest resources and try again.";
+ document.getElementById("results").classList.add("show");progress.textContent="Quiz completed";answered.textContent="5 answered";fill.style.width="100%";
+}
+document.getElementById("restart").addEventListener("click",()=>{
+ done.clear();scores.clear();document.querySelectorAll("input").forEach(x=>x.checked=false);
+ qs.forEach(q=>{const fb=q.querySelector(".feedback");fb.className="feedback";fb.textContent="";const b=q.querySelector(".check");b.textContent=q.dataset.q==="3"?"Check answers":"Check answer";b.onclick=null;});
+ document.getElementById("quiz").hidden=false;document.querySelector(".card").hidden=false;document.getElementById("results").classList.remove("show");show(0);
+});
+show(0);
+})();
+</script></body></html>
